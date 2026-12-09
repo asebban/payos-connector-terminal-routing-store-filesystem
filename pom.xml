@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>ma.s2m.payos</groupId>
+        <artifactId>payos-parent</artifactId>
+        <version>2.1.6-RELEASE</version>
+        <relativePath>../payos-parent/pom.xml</relativePath>
+    </parent>
+
+    <artifactId>payos-connector-terminal-routing-store-filesystem</artifactId>
+    <version>1.0.0-RELEASE</version>
+    <packaging>jar</packaging>
+
+    <name>payos-connector-terminal-routing-store-filesystem</name>
+    <description>Filesystem implementation of IConnectorTerminalRoutingStore for the PayOS platform: records connector DLQ/terminal-routing evidence to one configurable JSON-lines file</description>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>ma.s2m.payos</groupId>
+                <artifactId>payos-core-bom</artifactId>
+                <version>2.6.0-RELEASE</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <!-- PayOS kernel — provided by the runtime; payos-foundation (IConnectorTerminalRoutingStore,
+             IConnectorTerminalRoutingStoreFactory) comes along transitively at the same
+             "provided" scope. -->
+        <dependency>
+            <groupId>ma.s2m.payos</groupId>
+            <artifactId>payos-kernel</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Logging API — provided by the runtime -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Already on the runtime classpath via payos-foundation/payos-kernel — used here to
+             (de)serialize the JSON-lines file, same convention as
+             payos-audit-trail-store-filesystem. -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.17.2</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Test dependencies -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
